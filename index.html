@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SemanticSearch.js — Find Movies By Meaning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-bracket">[</span>
+      SemanticSearch<span class="logo-dot">.js</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <p class="tagline">find movies by <em>meaning</em>, not keywords</p>
+  </header>
+
+  <main>
+    <section class="search-section">
+      <div class="search-wrapper">
+        <textarea
+          id="query"
+          placeholder="e.g. a lonely man on a long space journey... or a heist gone wrong in a city that never sleeps..."
+          rows="3"
+        ></textarea>
+        <button id="searchBtn">
+          <span class="btn-text">Search</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <div class="chips">
+        <span class="chip-label">try:</span>
+        <button class="chip" data-q="a man who discovers he is living in a simulated reality">simulated reality</button>
+        <button class="chip" data-q="friendship and loyalty during a dangerous ocean voyage">ocean voyage</button>
+        <button class="chip" data-q="revenge mission after family is taken by criminals">revenge mission</button>
+        <button class="chip" data-q="robots and humans learning to coexist">robots & humans</button>
+        <button class="chip" data-q="political intrigue and betrayal in a royal court">royal betrayal</button>
+      </div>
+    </section>
+
+    <div id="status" class="status hidden"></div>
+
+    <section id="results" class="results hidden">
+      <div class="results-header">
+        <span id="results-count"></span>
+        <span class="results-label">semantic matches</span>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section class="how-section">
+      <h2>how does it work?</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <strong>Embed the query</strong>
+            <p>Your text is converted to a high-dimensional vector using a local TF-IDF + cosine similarity model.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <strong>Compare embeddings</strong>
+            <p>Each movie in the database is pre-embedded. We compute cosine similarity between your query vector and all movie vectors.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <strong>Rank by meaning</strong>
+            <p>Results are sorted by semantic closeness — not keyword matching. "ocean voyage" can match "maritime survival thriller".</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with vanilla JS · No backend · No API key · Pure embeddings magic</p>
+    <p class="footer-links">
+      <a href="https://github.com/yourusername/SemanticSearch.js" target="_blank">GitHub</a>
+      &nbsp;·&nbsp;
+      <a href="README.md" target="_blank">Docs</a>
+    </p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="embeddings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
